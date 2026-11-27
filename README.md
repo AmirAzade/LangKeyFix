@@ -2,6 +2,10 @@
 
 **LangKeyFix** is a lightweight Windows utility that fixes text typed in the wrong keyboard layout (Persian ⇄ English) using customizable global shortcuts — for example, turning `sghl` into `سلام` or `uar` into `عشق`.
 
+<p align="center">
+  <img src="Assets/preview.png" alt="LangKeyFix Preview" width="460" />
+</p>
+
 ---
 
 ## Features
