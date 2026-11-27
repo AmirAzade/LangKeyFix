@@ -42,4 +42,4 @@ Name: "{group}\{cm:UninstallProgram,LangKeyFix}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\LangKeyFix"; Filename: "{app}\LangKeyFix.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\LangKeyFix.exe"; Description: "{cm:LaunchProgram,LangKeyFix}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\LangKeyFix.exe"; Parameters: "--show"; Description: "{cm:LaunchProgram,LangKeyFix}"; Flags: nowait postinstall skipifsilent

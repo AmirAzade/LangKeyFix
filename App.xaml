@@ -137,13 +137,49 @@
             </Setter>
         </Style>
 
-        <!-- Modern CheckBox -->
+        <!-- Modern CheckBox (keeps checkmark LTR even in RTL mode) -->
         <Style TargetType="CheckBox">
             <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Foreground" Value="#334155"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+                            <Border x:Name="Box"
+                                    Width="18" Height="18"
+                                    CornerRadius="5"
+                                    Background="White"
+                                    BorderBrush="#CBD5E1"
+                                    BorderThickness="1.4"
+                                    VerticalAlignment="Center">
+                                <Path x:Name="CheckMark"
+                                      FlowDirection="LeftToRight"
+                                      Data="M 3.5 9 L 7.2 12.7 L 14.5 5.2"
+                                      Stroke="White"
+                                      StrokeThickness="2"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      Visibility="Collapsed"/>
+                            </Border>
+                            <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#2563EB"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="#2563EB"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#2563EB"/>
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <!-- Modern ComboBoxItem -->

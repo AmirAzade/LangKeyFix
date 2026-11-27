@@ -10,7 +10,12 @@ namespace LangKeyFix;
 
 public partial class App : Application
 {
+    private const string MutexName = "LangKeyFix_SingleInstance_Mutex";
+    private const string ShowEventName = "LangKeyFix_ShowWindow_Event";
+
     private Mutex? _singleInstanceMutex;
+    private EventWaitHandle? _showWindowEvent;
+    private RegisteredWaitHandle? _registeredWait;
     private NotifyIcon? _trayIcon;
     private ToolStripMenuItem? _openItem;
     private ToolStripMenuItem? _toggleEnabledItem;
@@ -24,20 +29,33 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        _settings = AppSettings.Load();
-        Strings.CurrentLanguage = _settings.Language;
-
-        _singleInstanceMutex = new Mutex(true, "LangKeyFix_SingleInstance_Mutex", out bool isNewInstance);
+        _singleInstanceMutex = new Mutex(true, MutexName, out bool isNewInstance);
         if (!isNewInstance)
         {
-            System.Windows.MessageBox.Show(
-                Strings.AlreadyRunning,
-                "LangKeyFix",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            // Signal the running instance to open its settings window instead of showing an error popup.
+            try
+            {
+                using var existingEvent = EventWaitHandle.OpenExisting(ShowEventName);
+                existingEvent.Set();
+            }
+            catch
+            {
+                // Ignore if the existing instance is shutting down.
+            }
             Shutdown();
             return;
         }
+
+        _showWindowEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
+        _registeredWait = ThreadPool.RegisterWaitForSingleObject(
+            _showWindowEvent,
+            (_, _) => Dispatcher.Invoke(ShowSettingsWindow),
+            null,
+            Timeout.Infinite,
+            executeOnlyOnce: false);
+
+        _settings = AppSettings.Load();
+        Strings.CurrentLanguage = _settings.Language;
 
         _mainWindow = new MainWindow(_settings, ApplySettings);
 
@@ -49,10 +67,12 @@ public partial class App : Application
 
         SetupTrayIcon();
 
+        bool forceShow = e.Args.Any(a => a.Equals("--show", StringComparison.OrdinalIgnoreCase));
         var errors = ApplySettings(_settings);
-        if (!_settings.StartMinimized || errors.Count > 0)
+
+        if (forceShow || !_settings.StartMinimized || errors.Count > 0)
         {
-            _mainWindow.Show();
+            ShowSettingsWindow();
             if (errors.Count > 0)
             {
                 System.Windows.MessageBox.Show(
@@ -151,6 +171,7 @@ public partial class App : Application
         if (_mainWindow.WindowState == WindowState.Minimized)
             _mainWindow.WindowState = WindowState.Normal;
         _mainWindow.Activate();
+        _mainWindow.Focus();
     }
 
     private void ExitApplication()
@@ -166,6 +187,8 @@ public partial class App : Application
             _trayIcon.Visible = false;
             _trayIcon.Dispose();
         }
+        _registeredWait?.Unregister(null);
+        _showWindowEvent?.Dispose();
         _singleInstanceMutex?.ReleaseMutex();
         _singleInstanceMutex?.Dispose();
         Shutdown();

@@ -1,6 +1,6 @@
 # LangKeyFix
 
-**LangKeyFix** is a lightweight Windows utility that fixes text typed in the wrong keyboard layout (Persian ⇄ English) using customizable global shortcuts — for example, turning `sghl` into `سلام` or `;vnd` into `کردی`.
+**LangKeyFix** is a lightweight Windows utility that fixes text typed in the wrong keyboard layout (Persian ⇄ English) using customizable global shortcuts — for example, turning `sghl` into `سلام` or `uar` into `عشق`.
 
 ---
 
@@ -29,19 +29,34 @@ Go to the [**Releases**](https://github.com/AmirAzade/LangKeyFix/releases) page 
 - **`LangKeyFix-Setup-x.y.z.exe`** *(Recommended)* — standard Windows installer.
 - **`LangKeyFix-Portable-x.y.z.exe`** — standalone single-file executable (no installation required).
 
-> **Note on Windows SmartScreen:** Because this open-source app is not signed with a paid code-signing certificate, Windows may show *"Windows protected your PC"* on first run. Click **More info → Run anyway** to proceed.
-
 ---
+
+<div dir="rtl">
 
 ## معرفی (فارسی)
 
-**LangKeyFix** یک ابزار سبک ویندوزی برای اصلاح سریع متن‌هایی است که با زبان اشتباه کیبورد تایپ شده‌اند (مثلاً تایپ `sghl` به جای `سلام` یا `of ]vh hdk;hv, ;vnd` به جای `خب چرا اینکارو کردی`).
+ابزار **LangKeyFix** یک برنامه سبک و سریع برای ویندوز است که متن‌های تایپ‌شده با زبان اشتباه کیبورد را تنها با یک شورتکات اصلاح می‌کند؛ مثلاً اگر کیبورد روی انگلیسی باشد و بنویسید `sghl` یا `uar`، به‌ترتیب به `سلام` و `عشق` تبدیل می‌شوند (و برعکس، اگر متن فارسی را با کیبورد فارسی به جای انگلیسی تایپ کرده باشید، به انگلیسی برمی‌گرداند).
 
 ### امکانات اصلی
-- شورتکات‌های سراسری قابل تنظیم برای **اصلاح آخرین کلمه** (`Alt + Z`)، **اصلاح آخرین خط** (`Alt + X`) و **اصلاح کل متن** (`Alt + A`)
-- **اصلاح پی‌درپی:** با زدن چند بار پشت‌سرهم شورتکات کلمه یا خط، به‌ترتیب کلمات یا خطوط قبلی هم اصلاح می‌شوند
-- تشخیص خودکار متن انتخاب‌شده (Selection)، مدیریت خودکار `Caps Lock` و تشخیص خودکار چیدمان فارسی ویندوز
-- رابط کاربری دوزبانه (**فارسی / انگلیسی**)، اجرای مخفی در کنار ساعت و قابلیت اجرا هنگام روشن شدن ویندوز
+- **شورتکات‌های سراسری قابل تنظیم:**
+  - **اصلاح آخرین کلمه** (پیش‌فرض: `Alt + Z`)
+  - **اصلاح آخرین خط** (پیش‌فرض: `Alt + X`)
+  - **اصلاح کل متن** (پیش‌فرض: `Alt + A`)
+- **اصلاح پی‌درپی کلمات و خطوط قبلی:** اگر شورتکات «اصلاح آخرین کلمه» یا «اصلاح آخرین خط» را چند بار پشت سر هم (در بازه ۴ ثانیه) بزنید، به‌ترتیب کلمات یا خطوط قبلی هم اصلاح می‌شوند.
+- **اصلاح متن انتخاب‌شده (Selection):** اگر از قبل بخشی از متن را انتخاب کرده باشید، شورتکات مستقیماً همان بخش را اصلاح می‌کند.
+- **مدیریت هوشمند زبان و کیبورد:**
+  - تشخیص خودکار جهت تبدیل (انگلیسی ⇄ فارسی) یا انتخاب دستی یک جهت
+  - پشتیبانی از هر دو چیدمان **فارسی ویندوز (Legacy)** و **فارسی استاندارد (ISIRI 9147)** همراه با تشخیص خودکار از ویندوز
+  - تغییر خودکار زبان کیبورد ویندوز بعد از اصلاح متن
+  - نادیده گرفتن `Caps Lock` هنگام تبدیل به فارسی (مثلاً `SGHL` ← `سلام`)
+- **ظاهر مدرن و دوزبانه:** قابلیت تغییر زبان رابط کاربری بین **فارسی** و **انگلیسی**، اجرای مخفی در کنار ساعت (با تک‌کلیک برای باز کردن تنظیمات)، اعلان کوتاه غیرمزاحم و قابلیت اجرا هنگام روشن شدن ویندوز.
+
+### دانلود و نصب
+از صفحه [**Releases**](https://github.com/AmirAzade/LangKeyFix/releases) یکی از دو نسخه زیر را دانلود کنید:
+- **`LangKeyFix-Setup-x.y.z.exe`** *(پیشنهادی)* — نسخه نصبی استاندارد ویندوز
+- **`LangKeyFix-Portable-x.y.z.exe`** — نسخه پرتابل تک‌فایل (بدون نیاز به نصب)
+
+</div>
 
 ---
 
