@@ -1,0 +1,167 @@
+<Window x:Class="LangKeyFix.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LangKeyFix"
+        Icon="pack://application:,,,/Assets/app.ico"
+        FlowDirection="LeftToRight"
+        Width="560"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        Background="#F1F5F9"
+        ResizeMode="CanMinimize">
+    <StackPanel x:Name="RootContentPanel" Margin="20,18,20,16">
+        <!-- Modern Header Card -->
+        <Border CornerRadius="14" Padding="18,16" Margin="0,0,0,14">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#0F172A" Offset="0"/>
+                    <GradientStop Color="#1E293B" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0" Source="pack://application:,,,/Assets/app.png"
+                       Width="42" Height="42" Margin="0,0,12,0" VerticalAlignment="Center"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0">
+                    <TextBlock x:Name="HeaderTitleText" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock x:Name="HeaderSubtitleText" FontSize="11.5" Foreground="#94A3B8" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="10,0,0,0">
+                    <Border Background="#334155" CornerRadius="8" Padding="2" HorizontalAlignment="Right" Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
+                            <Button x:Name="LangFaButton" Content="FA" Padding="9,3" FontSize="11" FontWeight="Bold"
+                                    BorderThickness="0" Cursor="Hand" Click="LangFa_Click"/>
+                            <Button x:Name="LangEnButton" Content="EN" Padding="9,3" FontSize="11" FontWeight="Bold"
+                                    BorderThickness="0" Cursor="Hand" Click="LangEn_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <CheckBox x:Name="EnabledCheckBox" Style="{StaticResource ToggleSwitchStyle}"
+                              HorizontalAlignment="Right" Checked="EnabledCheckBox_Changed" Unchecked="EnabledCheckBox_Changed">
+                        <TextBlock x:Name="EnabledStateText" Foreground="White" FontSize="12" FontWeight="SemiBold"/>
+                    </CheckBox>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Shortcuts Card -->
+        <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="18,15" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock x:Name="ShortcutsTitleText" FontSize="14" FontWeight="Bold" Foreground="#0F172A"/>
+                <TextBlock x:Name="ShortcutsHintText" FontSize="11.5" Foreground="#64748B" Margin="0,3,0,12" TextWrapping="Wrap"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="145"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="LastWordLabelText" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" FontSize="13" Foreground="#1E293B"/>
+                    <TextBox x:Name="LastWordHotkeyBox" Grid.Row="0" Grid.Column="1" Style="{StaticResource HotkeyBoxStyle}"
+                             PreviewKeyDown="HotkeyBox_PreviewKeyDown"/>
+                    <Button x:Name="ClearLastWordBtn" Grid.Row="0" Grid.Column="2" Style="{StaticResource ClearButtonStyle}"
+                            Margin="8,0,0,0" Click="ClearLastWord_Click"/>
+
+                    <TextBlock x:Name="LastLineLabelText" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" FontSize="13" Foreground="#1E293B"/>
+                    <TextBox x:Name="LastLineHotkeyBox" Grid.Row="2" Grid.Column="1" Style="{StaticResource HotkeyBoxStyle}"
+                             PreviewKeyDown="HotkeyBox_PreviewKeyDown"/>
+                    <Button x:Name="ClearLastLineBtn" Grid.Row="2" Grid.Column="2" Style="{StaticResource ClearButtonStyle}"
+                            Margin="8,0,0,0" Click="ClearLastLine_Click"/>
+
+                    <TextBlock x:Name="AllTextLabelText" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" FontSize="13" Foreground="#1E293B"/>
+                    <TextBox x:Name="AllTextHotkeyBox" Grid.Row="4" Grid.Column="1" Style="{StaticResource HotkeyBoxStyle}"
+                             PreviewKeyDown="HotkeyBox_PreviewKeyDown"/>
+                    <Button x:Name="ClearAllTextBtn" Grid.Row="4" Grid.Column="2" Style="{StaticResource ClearButtonStyle}"
+                            Margin="8,0,0,0" Click="ClearAllText_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Language & Behavior Card -->
+        <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="18,15" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock x:Name="LanguageSectionTitleText" FontSize="14" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,12"/>
+
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="145"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="DirectionLabelText" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" FontSize="13" Foreground="#1E293B"/>
+                    <ComboBox x:Name="DirectionComboBox" Grid.Row="0" Grid.Column="1" SelectionChanged="SettingControl_Changed">
+                        <ComboBoxItem x:Name="DirAutoItem" Tag="Auto"/>
+                        <ComboBoxItem x:Name="DirEnToFaItem" Tag="EnglishToPersian"/>
+                        <ComboBoxItem x:Name="DirFaToEnItem" Tag="PersianToEnglish"/>
+                    </ComboBox>
+
+                    <TextBlock x:Name="LayoutLabelText" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" FontSize="13" Foreground="#1E293B"/>
+                    <ComboBox x:Name="PersianLayoutComboBox" Grid.Row="2" Grid.Column="1" SelectionChanged="SettingControl_Changed">
+                        <ComboBoxItem x:Name="LayoutAutoItem" Tag="Auto"/>
+                        <ComboBoxItem x:Name="LayoutLegacyItem" Tag="Legacy"/>
+                        <ComboBoxItem x:Name="LayoutStandardItem" Tag="Standard"/>
+                    </ComboBox>
+                </Grid>
+
+                <CheckBox x:Name="AutoSwitchLayoutCheckBox" Margin="0,2,0,7" Checked="SettingControl_Changed" Unchecked="SettingControl_Changed"/>
+                <CheckBox x:Name="IgnoreCapsLockCheckBox" Margin="0,0,0,7" Checked="SettingControl_Changed" Unchecked="SettingControl_Changed"/>
+                <CheckBox x:Name="ShowToastCheckBox" Margin="0,0,0,7" Checked="SettingControl_Changed" Unchecked="SettingControl_Changed"/>
+                <CheckBox x:Name="StartMinimizedCheckBox" Margin="0,0,0,7" Checked="SettingControl_Changed" Unchecked="SettingControl_Changed"/>
+                <CheckBox x:Name="RunOnStartupCheckBox" Checked="SettingControl_Changed" Unchecked="SettingControl_Changed"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Status Message -->
+        <TextBlock x:Name="StatusTextBlock" FontSize="12" Margin="4,0,4,10" TextWrapping="Wrap" Visibility="Collapsed"/>
+
+        <!-- Action Buttons -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="SaveButton" Grid.Column="0" Style="{StaticResource PrimaryButtonStyle}" Click="SaveAndApply_Click"/>
+            <Button x:Name="CancelButton" Grid.Column="2" Style="{StaticResource SecondaryButtonStyle}"
+                    Visibility="Collapsed" Click="CancelChanges_Click"/>
+            <Button x:Name="HideButton" Grid.Column="4" Style="{StaticResource SecondaryButtonStyle}" Click="HideToTray_Click"/>
+            <Button x:Name="ResetButton" Grid.Column="6" Style="{StaticResource SecondaryButtonStyle}" Click="ResetDefaults_Click"/>
+        </Grid>
+
+        <!-- GitHub Footer -->
+        <TextBlock HorizontalAlignment="Center" Margin="0,12,0,0" FontSize="11.5" Foreground="#64748B" FlowDirection="LeftToRight">
+            <Hyperlink NavigateUri="https://github.com/AmirAzade/LangKeyFix"
+                       RequestNavigate="GitHubLink_RequestNavigate"
+                       Foreground="#475569"
+                       TextDecorations="None">
+                github.com/AmirAzade/LangKeyFix
+            </Hyperlink>
+        </TextBlock>
+    </StackPanel>
+</Window>
