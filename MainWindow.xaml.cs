@@ -86,7 +86,7 @@ public partial class MainWindow : Window
             ? System.Windows.FlowDirection.RightToLeft
             : System.Windows.FlowDirection.LeftToRight;
 
-        Title = Strings.WindowTitle;
+        Title = "LangKeyFix Settings";
         HeaderTitleText.Text = Strings.AppHeaderTitle;
         HeaderSubtitleText.Text = Strings.AppHeaderSubtitle;
         UpdateEnabledText();

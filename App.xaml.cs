@@ -86,7 +86,7 @@ public partial class App : Application
 
     private void SetupTrayIcon()
     {
-        _toggleEnabledItem = new ToolStripMenuItem(Strings.TrayEnabled)
+        _toggleEnabledItem = new ToolStripMenuItem("Enabled")
         {
             Checked = _settings.IsEnabled,
             CheckOnClick = true
@@ -98,10 +98,10 @@ public partial class App : Application
             _mainWindow?.RefreshEnabledState(_settings.IsEnabled);
         };
 
-        _openItem = new ToolStripMenuItem(Strings.TrayOpen);
+        _openItem = new ToolStripMenuItem("Settings");
         _openItem.Click += (_, _) => ShowSettingsWindow();
 
-        _exitItem = new ToolStripMenuItem(Strings.TrayExit);
+        _exitItem = new ToolStripMenuItem("Exit");
         _exitItem.Click += (_, _) => ExitApplication();
 
         var menu = new ContextMenuStrip();
@@ -147,13 +147,10 @@ public partial class App : Application
         Strings.CurrentLanguage = settings.Language;
 
         if (_trayIcon != null) _trayIcon.Text = "LangKeyFix - Keyboard Fixer";
-        if (_openItem != null) _openItem.Text = Strings.TrayOpen;
         if (_toggleEnabledItem != null)
         {
-            _toggleEnabledItem.Text = Strings.TrayEnabled;
             _toggleEnabledItem.Checked = settings.IsEnabled;
         }
-        if (_exitItem != null) _exitItem.Text = Strings.TrayExit;
 
         return _hotkeyManager?.RegisterAll(settings) ?? [];
     }
